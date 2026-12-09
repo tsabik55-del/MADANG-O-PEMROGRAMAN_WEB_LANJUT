@@ -10,7 +10,6 @@ use App\Services\OrderItemBuilder;
 use App\Services\OrderService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class OrderController extends Controller
 {
@@ -147,31 +146,32 @@ class OrderController extends Controller
             ->with('cart_cleared', true);
     }
 
-    /**
-     * QR pembayaran untuk pesanan QRIS.
-     *
-     * Isi QR ditentukan oleh nomor pesanan + nominal, sehingga bisa dibuat
-     * ulang kapan saja tanpa menyimpan apa pun ke database.
-     */
-    public function qris(Order $order): JsonResponse
-    {
-        $this->authorize('view', $order);
+    
+/**
+ * Menampilkan gambar QRIS asli untuk pembayaran pesanan.
+ */
+public function qris(Order $order): JsonResponse
+{
+    $this->authorize('view', $order);
 
-        if ($order->payment_method !== 'qris') {
-            abort(404);
-        }
-
-        $isi = 'MADANG-O|'.$order->order_number.'|'.number_format((float) $order->total_price, 0, '', '');
-
-        return response()->json([
-            'isi' => $isi,
-            'svg' => (string) QrCode::format('svg')
-                ->size(220)
-                ->margin(1)
-                ->errorCorrection('M')
-                ->generate($isi),
-        ]);
+    if ($order->payment_method !== 'qris') {
+        abort(404);
     }
+
+    if ($order->payment_status === 'lunas') {
+        return response()->json([
+            'message' => 'Pesanan ini sudah lunas.',
+        ], 422);
+    }
+
+    return response()->json([
+        'nomor_pesanan' => $order->order_number,
+        'total' => (float) $order->total_price,
+        'image_url' => asset('image/qris.jpg'),
+        'payment_status' => $order->payment_status,
+    ]);
+}
+
 
     /**
      * Pelanggan mengaku sudah membayar.

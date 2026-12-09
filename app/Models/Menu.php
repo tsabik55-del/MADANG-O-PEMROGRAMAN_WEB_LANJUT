@@ -23,17 +23,16 @@ class Menu extends Model
         'options',
     ];
 
+    protected $casts = [
+        'price' => 'decimal:2',
+        'status_ketersediaan' => 'boolean',
+        'options' => 'array',
+    ];
+
     /**
-     * URL foto menu yang siap dipakai di tag <img>.
-     *
-     * Isi kolom image disimpan relatif terhadap disk "public", misalnya
-     * images/menus/nasi-sambel-ayam.jpg. Jadi URLnya harus diawali
-     * storage/, kalau tidak akan mengarah ke /images/... yang tidak ada dan
-     * menghasilkan 404.
-     *
-     * Mengembalikan null bila kolom kosong atau filenya benar-benar tidak
-     * ada, supaya tampilan bisa memakai cadangan dan tidak menampilkan
-     * gambar rusak.
+     * Menghasilkan URL foto menu.
+     * Mendukung foto di folder public/image
+     * maupun storage/app/public.
      */
     protected function imageUrl(): Attribute
     {
@@ -44,19 +43,19 @@ class Menu extends Model
 
             $path = ltrim($this->image, '/');
 
-            if (! Storage::disk('public')->exists($path)) {
-                return null;
+            // Cek file di folder public secara langsung.
+            if (file_exists(public_path($path))) {
+                return asset($path);
             }
 
-            return asset('storage/'.$path);
+            // Cek file di storage Laravel.
+            if (Storage::disk('public')->exists($path)) {
+                return asset('storage/' . $path);
+            }
+
+            return null;
         });
     }
-
-    protected $casts = [
-        'price' => 'decimal:2',
-        'status_ketersediaan' => 'boolean',
-        'options' => 'array',
-    ];
 
     public function category(): BelongsTo
     {

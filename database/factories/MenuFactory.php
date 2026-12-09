@@ -14,8 +14,7 @@ class MenuFactory extends Factory
     private static array $menuItems = [
         'Nasi Sambel Ayam' => ['price' => 15000, 'description' => 'Nasi putih dengan sambel ayam khas'],
         'Nasi Sambel Lele' => ['price' => 12000, 'description' => 'Nasi putih dengan sambel lele goreng'],
-        'Nasi Sambel Tahu' => ['price' => 10000, 'description' => 'Nasi putih dengan sambel tahu goreng'],
-        'Nasi Sambel Tempe' => ['price' => 10000, 'description' => 'Nasi putih dengan sambel tempe goreng'],
+        'Nasi Sambel Tahu Tempe' => ['price' => 10000, 'description' => 'Nasi putih dengan sambel tahu Tempe goreng'],
         'Nasi Sambel Telor' => ['price' => 11000, 'description' => 'Nasi putih dengan sambel telur goreng'],
         'Nasi Kotak' => ['price' => 18000, 'description' => 'Nasi kotak untuk pesanan katering'],
         'Tumpeng' => ['price' => 250000, 'description' => 'Tumpeng nasi kuning untuk acara'],
