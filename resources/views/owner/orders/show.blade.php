@@ -1,108 +1,126 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex items-center justify-between">
-            <h2 class="font-semibold text-xl text-gray-800">Detail Pesanan</h2>
-            <a href="{{ route('owner.orders.index') }}" class="text-gray-500 hover:text-gray-700">Kembali</a>
+        <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+                <p class="font-term text-[9px] uppercase tracking-[0.22em] text-ink-faint">Pesanan</p>
+                <h2 class="mt-0.5 font-display text-2xl font-extrabold tracking-tight text-ink">Detail pesanan</h2>
+                <p class="mt-0.5 font-term text-xs text-ink-soft">#{{ $order->order_number }}</p>
+            </div>
+            <a href="{{ route('owner.orders.index') }}" class="btn-ghost px-3 py-2 text-xs">← Kembali</a>
         </div>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
-            @if(session('success'))
-                <div class="mb-4 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">{{ session('success') }}</div>
-            @endif
-            @if($errors->any())
-                <div class="mb-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">{{ $errors->first() }}</div>
-            @endif
+    <div class="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
+        @if(session('success'))
+            <div class="mb-4 rounded-md border-[1.5px] border-emerald-300 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-900">{{ session('success') }}</div>
+        @endif
+        @if($errors->any())
+            <div class="mb-4 rounded-md border-[1.5px] border-red-300 bg-red-50 px-4 py-3 text-xs font-semibold text-red-900">{{ $errors->first() }}</div>
+        @endif
 
-            <div class="bg-white shadow rounded-lg p-6 mb-6">
-                <div class="grid grid-cols-2 gap-4 mb-4">
-                    <div>
-                        <p class="text-sm text-gray-500">No. Pesanan</p>
-                        <p class="font-medium">{{ $order->order_number }}</p>
-                    </div>
-                    <div>
-                        <p class="text-sm text-gray-500">Pelanggan</p>
-                        <p class="font-medium">{{ $order->customer_name }}</p>
-                    </div>
-                    <div>
-                        <p class="text-sm text-gray-500">Telepon</p>
-                        <p class="font-medium">{{ $order->phone }}</p>
-                    </div>
-                    <div>
-                        <p class="text-sm text-gray-500">Waktu Ambil</p>
-                        <p class="font-medium">{{ $order->pickup_datetime->format('d/m/Y H:i') }}</p>
-                    </div>
-                    <div>
-                        <p class="text-sm text-gray-500">Sumber</p>
-                        <p class="font-medium capitalize">{{ $order->source }}</p>
-                    </div>
-                    <div>
-                        <p class="text-sm text-gray-500">Total</p>
-                        <p class="font-medium text-brand-700 font-term">Rp{{ number_format($order->total_price, 0, ',', '.') }}</p>
-                    </div>
+        <div class="panel mb-5">
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b-[1.5px] border-dashed border-paper-line p-5">
+                <div>
+                    <p class="font-term text-[9px] uppercase tracking-[0.18em] text-ink-faint">Pelanggan</p>
+                    <p class="mt-0.5 font-display text-lg font-extrabold text-ink">{{ $order->customer_name }}</p>
+                    <p class="text-xs text-ink-soft">{{ $order->phone }}</p>
                 </div>
-
-                <div class="border-t pt-4">
-                    <form action="{{ route('owner.orders.update', $order) }}" method="POST">
-                        @csrf @method('PUT')
-                        <input type="hidden" name="notes" value="{{ $order->notes }}">
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Status Pembayaran</label>
-                                <select name="payment_status" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
-                                    @foreach(['belum_lunas' => 'Belum Lunas', 'menunggu_verifikasi' => 'Menunggu Verifikasi', 'lunas' => 'Lunas'] as $value => $label)
-                                        <option value="{{ $value }}" {{ $order->payment_status === $value ? 'selected' : '' }}>{{ $label }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Status Ambil</label>
-                                <select name="pickup_status" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
-                                    <option value="belum_diambil" {{ $order->pickup_status === 'belum_diambil' ? 'selected' : '' }}>Belum Diambil</option>
-                                    <option value="sudah_diambil" {{ $order->pickup_status === 'sudah_diambil' ? 'selected' : '' }}>Sudah Diambil</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Status Alur Pesanan</label>
-                                <select name="status" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
-                                    @foreach(['menunggu_pembayaran' => 'Menunggu Pembayaran', 'diproses' => 'Diproses', 'siap' => 'Siap', 'dikirim' => 'Dikirim', 'selesai' => 'Selesai', 'dibatalkan' => 'Dibatalkan'] as $value => $label)
-                                        <option value="{{ $value }}" {{ $order->status === $value ? 'selected' : '' }}>{{ $label }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-                        <button type="submit" class="px-4 py-2 bg-brand-700 text-white rounded-lg hover:bg-brand-800">Simpan Status</button>
-                    </form>
+                <div class="text-right">
+                    <p class="font-term text-[9px] uppercase tracking-[0.18em] text-ink-faint">Total</p>
+                    <p class="font-display text-2xl font-extrabold text-brand-800">Rp{{ number_format($order->total_price, 0, ',', '.') }}</p>
                 </div>
             </div>
 
-            <div class="bg-white shadow rounded-lg p-6">
-                <h3 class="text-lg font-semibold mb-4">Item Pesanan</h3>
-                <table class="madang-table min-w-full divide-y divide-gray-200">
-                    <thead class="bg-gray-50">
+            <div class="grid grid-cols-2 gap-4 p-5 sm:grid-cols-3">
+                <div>
+                    <p class="font-term text-[9px] uppercase tracking-[0.18em] text-ink-faint">Waktu ambil</p>
+                    <p class="mt-0.5 text-xs font-bold text-ink">{{ $order->pickup_datetime->format('d/m/Y H:i') }}</p>
+                </div>
+                <div>
+                    <p class="font-term text-[9px] uppercase tracking-[0.18em] text-ink-faint">Sumber</p>
+                    <p class="mt-0.5 text-xs font-bold capitalize text-ink">{{ $order->source }}</p>
+                </div>
+                <div>
+                    <p class="font-term text-[9px] uppercase tracking-[0.18em] text-ink-faint">Metode bayar</p>
+                    <p class="mt-0.5 text-xs font-bold capitalize text-ink">{{ $order->payment_method }}</p>
+                </div>
+            </div>
+
+            {{-- Ubah status --}}
+            <div class="border-t-[1.5px] border-dashed border-paper-line p-5">
+                <form action="{{ route('owner.orders.update', $order) }}" method="POST">
+                    @csrf @method('PUT')
+                    <input type="hidden" name="notes" value="{{ $order->notes }}">
+
+                    <div class="mb-3 grid grid-cols-1 gap-3 md:grid-cols-3">
+                        <div>
+                            <x-input-label for="payment_status" :value="__('Status pembayaran')" />
+                            <select id="payment_status" name="payment_status" class="field">
+                                @foreach(['belum_lunas' => 'Belum lunas', 'menunggu_verifikasi' => 'Menunggu verifikasi', 'lunas' => 'Lunas'] as $value => $label)
+                                    <option value="{{ $value }}" {{ $order->payment_status === $value ? 'selected' : '' }}>{{ $label }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div>
+                            <x-input-label for="pickup_status" :value="__('Status ambil')" />
+                            <select id="pickup_status" name="pickup_status" class="field">
+                                <option value="belum_diambil" {{ $order->pickup_status === 'belum_diambil' ? 'selected' : '' }}>Belum diambil</option>
+                                <option value="sudah_diambil" {{ $order->pickup_status === 'sudah_diambil' ? 'selected' : '' }}>Sudah diambil</option>
+                            </select>
+                        </div>
+                        <div>
+                            <x-input-label for="status" :value="__('Status alur')" />
+                            <select id="status" name="status" class="field">
+                                @foreach(['menunggu_pembayaran' => 'Menunggu pembayaran', 'diproses' => 'Diproses', 'siap' => 'Siap', 'dikirim' => 'Dikirim', 'selesai' => 'Selesai', 'dibatalkan' => 'Dibatalkan'] as $value => $label)
+                                    <option value="{{ $value }}" {{ $order->status === $value ? 'selected' : '' }}>{{ $label }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="submit" class="btn-ink px-4 py-2 text-xs">Simpan status</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="panel overflow-hidden">
+            <div class="border-b-[1.5px] border-paper-line px-5 py-3">
+                <h3 class="font-display text-base font-extrabold text-ink">Item pesanan</h3>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="madang-table min-w-full divide-y divide-paper-line">
+                    <thead class="bg-paper-deep">
                         <tr>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Menu</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Qty</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Harga</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Subtotal</th>
+                            <th class="px-5 py-2.5 text-left font-term text-[9px] uppercase tracking-[0.15em] text-ink-faint">Menu</th>
+                            <th class="px-5 py-2.5 text-left font-term text-[9px] uppercase tracking-[0.15em] text-ink-faint">Qty</th>
+                            <th class="px-5 py-2.5 text-left font-term text-[9px] uppercase tracking-[0.15em] text-ink-faint">Harga</th>
+                            <th class="px-5 py-2.5 text-right font-term text-[9px] uppercase tracking-[0.15em] text-ink-faint">Subtotal</th>
                         </tr>
                     </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
+                    <tbody class="divide-y divide-paper-line bg-white">
                         @foreach($order->items as $item)
-                        <tr>
-                            <td class="px-6 py-4">
-                                {{ $item->display_name }}
-                                @if($item->options)
-                                    <span class="block text-xs text-gray-500">{{ $item->options['label'] ?? '' }}</span>
-                                @endif
-                            </td>
-                            <td class="px-6 py-4">{{ $item->quantity }}</td>
-                            <td class="px-6 py-4">Rp{{ number_format($item->price, 0, ',', '.') }}</td>
-                            <td class="px-6 py-4 font-medium">Rp{{ number_format($item->subtotal, 0, ',', '.') }}</td>
-                        </tr>
+                            <tr>
+                                <td class="px-5 py-3 text-xs">
+                                    <span class="font-bold text-ink">{{ $item->display_name }}</span>
+                                    @if($item->options)
+                                        <span class="block text-[10px] text-ink-faint">{{ $item->options['label'] ?? '' }}</span>
+                                    @endif
+                                </td>
+                                <td class="px-5 py-3 font-term text-xs">{{ $item->quantity }}</td>
+                                <td class="px-5 py-3 font-term text-xs text-ink-soft">Rp{{ number_format($item->price, 0, ',', '.') }}</td>
+                                <td class="px-5 py-3 text-right font-term text-xs font-bold text-ink">Rp{{ number_format($item->subtotal, 0, ',', '.') }}</td>
+                            </tr>
                         @endforeach
                     </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3" class="px-5 py-3 text-right font-term text-[10px] uppercase tracking-[0.15em] text-ink-faint">Total</td>
+                            <td class="px-5 py-3 text-right font-display text-lg font-extrabold text-brand-800">Rp{{ number_format($order->total_price, 0, ',', '.') }}</td>
+                        </tr>
+                    </tfoot>
                 </table>
             </div>
         </div>

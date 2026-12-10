@@ -1,111 +1,110 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dashboard Owner') }}
-        </h2>
+        <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+                <p class="font-term text-[9px] uppercase tracking-[0.22em] text-ink-faint">Dasbor pemilik</p>
+                <h2 class="mt-0.5 font-display text-2xl font-extrabold tracking-tight text-ink">Pusat komando warung</h2>
+                <p class="mt-0.5 text-xs text-ink-soft">Kelola menu, pantau pesanan, dan lihat pemasukan.</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="hidden rounded-sm border-[1.5px] border-paper-line bg-white px-2.5 py-1 font-term text-[9px] font-bold uppercase tracking-[0.14em] text-ink-soft sm:inline-block">
+                    {{ now()->format('d/m/Y') }}
+                </span>
+                <span class="stamp text-brand-700">Pemilik</span>
+            </div>
+        </div>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="rounded-2xl p-6 sm:p-8 mb-8 text-white shadow-lg hero-animate bg-gradient-to-br from-red-800 via-red-900 to-red-950">
-                <p class="font-term text-xs tracking-[0.25em] text-amber-300">MADANG-O // OWNER</p>
-                <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Pusat Komando Warung</h2>
-                <p class="text-white/80 text-sm mt-1">Kelola menu, pantau pesanan &amp; pengguna dalam satu dasbor.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                <div class="bg-white overflow-hidden shadow rounded-lg p-6 border-t-4 border-brand-700">
-                    <div class="flex items-center">
-                        <div class="bg-brand-100 p-3 rounded-lg">
-                            <svg class="w-6 h-6 text-brand-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-                            </svg>
-                        </div>
-                        <div class="ml-4">
-                            <p class="font-term text-xs tracking-widest text-gray-500">TOTAL_MENU</p>
-                            <p class="text-2xl font-bold text-gray-800 font-term">{{ $stats['total_menus'] }}</p>
-                        </div>
-                    </div>
-                </div>
+    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
 
-                <div class="bg-white overflow-hidden shadow rounded-lg p-6 border-t-4 border-brand-700">
-                    <div class="flex items-center">
-                        <div class="bg-brand-100 p-3 rounded-lg">
-                            <svg class="w-6 h-6 text-brand-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-                            </svg>
-                        </div>
-                        <div class="ml-4">
-                            <p class="font-term text-xs tracking-widest text-gray-500">TOTAL_PESANAN</p>
-                            <p class="text-2xl font-bold text-gray-800 font-term">{{ $stats['total_orders'] }}</p>
-                            <p class="text-xs text-gray-400">{{ $stats['pesanan_hari_ini'] }} hari ini</p>
-                        </div>
+        {{-- Papan ringkasan --}}
+        <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div class="panel panel-accent p-4 [--accent:#b91c1c]">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <p class="font-term text-[9px] uppercase tracking-[0.18em] text-ink-faint">Total menu</p>
+                        <p class="mt-1 font-display text-3xl font-extrabold leading-none text-ink">{{ $stats['total_menus'] }}</p>
                     </div>
+                    <span class="icon-tile [--tile-bg:#fee2e2] [--tile-ink:#b91c1c]">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+                    </span>
                 </div>
-
-                <div class="bg-white overflow-hidden shadow rounded-lg p-6 border-t-4 border-brand-700">
-                    <div class="flex items-center">
-                        <div class="bg-brand-100 p-3 rounded-lg">
-                            <svg class="w-6 h-6 text-brand-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0v6v0" />
-                            </svg>
-                        </div>
-                        <div class="ml-4">
-                            <p class="font-term text-xs tracking-widest text-gray-500">TOTAL_PELANGGAN</p>
-                            <p class="text-2xl font-bold text-gray-800 font-term">{{ $stats['total_pelanggan'] }}</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white overflow-hidden shadow rounded-lg p-6 border-t-4 border-brand-700">
-                    <div class="flex items-center">
-                        <div class="bg-brand-100 p-3 rounded-lg">
-                            <svg class="w-6 h-6 text-brand-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                        </div>
-                        <div class="ml-4">
-                            <p class="font-term text-xs tracking-widest text-gray-500">PENDAPATAN_LUNAS</p>
-                            <p class="text-2xl font-bold text-gray-800 font-term">Rp{{ number_format($stats['total_pendapatan'], 0, ',', '.') }}</p>
-                        </div>
-                    </div>
-                </div>
+                <p class="mt-2 text-[11px] text-ink-faint">Menu aktif dan nonaktif</p>
             </div>
 
-            <div class="bg-white shadow rounded-lg">
-                <div class="px-6 py-4 border-b border-gray-200">
-                    <div class="flex items-center justify-between">
-                        <h3 class="text-lg font-medium text-gray-900">Menu Cepat</h3>
+            <div class="panel panel-accent p-4 [--accent:#0369a1]">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <p class="font-term text-[9px] uppercase tracking-[0.18em] text-ink-faint">Total pesanan</p>
+                        <p class="mt-1 font-display text-3xl font-extrabold leading-none text-ink">{{ $stats['total_orders'] }}</p>
                     </div>
+                    <span class="icon-tile [--tile-bg:#e0f2fe] [--tile-ink:#0369a1]">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V5a4 4 0 118 0v2M5 7h14l1 13H4L5 7z"/></svg>
+                    </span>
                 </div>
-                <div class="p-6">
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                        <a href="{{ route('owner.menus.index') }}" class="block p-4 border rounded-lg hover:bg-gray-50 transition">
-                            <svg class="w-6 h-6 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
-                            </svg>
-                            <p class="text-center font-medium">Kelola Menu</p>
-                        </a>
-                        <a href="{{ route('owner.orders.index') }}" class="block p-4 border rounded-lg hover:bg-gray-50 transition">
-                            <svg class="w-6 h-6 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                            </svg>
-                            <p class="text-center font-medium">Kelola Pesanan</p>
-                        </a>
-                        <a href="{{ route('owner.reports.index') }}" class="block p-4 border rounded-lg hover:bg-gray-50 transition">
-                            <svg class="w-6 h-6 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                            </svg>
-                            <p class="text-center font-medium">Laporan</p>
-                        </a>
-                        <a href="{{ route('owner.users.index') }}" class="block p-4 border rounded-lg hover:bg-gray-50 transition">
-                            <svg class="w-6 h-6 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            </svg>
-                            <p class="text-center font-medium">Kelola Pengguna</p>
-                        </a>
+                <p class="mt-2 text-[11px] text-ink-faint">
+                    <span class="font-bold text-brand-800">{{ $stats['pesanan_hari_ini'] }}</span> pesanan hari ini
+                </p>
+            </div>
+
+            <div class="panel panel-accent p-4 [--accent:#047857]">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <p class="font-term text-[9px] uppercase tracking-[0.18em] text-ink-faint">Pelanggan</p>
+                        <p class="mt-1 font-display text-3xl font-extrabold leading-none text-ink">{{ $stats['total_pelanggan'] }}</p>
                     </div>
+                    <span class="icon-tile [--tile-bg:#d1fae5] [--tile-ink:#047857]">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M9.5 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7z"/></svg>
+                    </span>
                 </div>
+                <p class="mt-2 text-[11px] text-ink-faint">Akun pelanggan terdaftar</p>
+            </div>
+
+            <div class="panel panel-accent p-4 [--accent:#f2a007]">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <p class="font-term text-[9px] uppercase tracking-[0.18em] text-ink-faint">Pendapatan lunas</p>
+                        <p class="mt-1 font-display text-2xl font-extrabold leading-none text-brand-800">Rp{{ number_format($stats['total_pendapatan'], 0, ',', '.') }}</p>
+                    </div>
+                    <span class="icon-tile [--tile-bg:#fdf0d5] [--tile-ink:#c97e00]">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12M15 9.5c0-1-1.3-1.8-3-1.8s-3 .8-3 1.8 1.3 1.7 3 2 3 1 3 2-1.3 1.8-3 1.8-3-.8-3-1.8"/></svg>
+                    </span>
+                </div>
+                <p class="mt-2 text-[11px] text-ink-faint">Dari pembayaran terverifikasi</p>
+            </div>
+        </div>
+
+        {{-- Pintasan --}}
+        <div class="panel">
+            <div class="flex items-center justify-between border-b-[1.5px] border-paper-line px-5 py-3">
+                <h3 class="font-display text-base font-extrabold text-ink">Pintasan kerja</h3>
+                <span class="font-term text-[9px] uppercase tracking-[0.18em] text-ink-faint">4 tujuan</span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
+                @php
+                    $pintasan = [
+                        ['Menu', 'Atur katalog, harga, foto, dan ketersediaan.', 'owner.menus.index', 'M4 6h16M4 12h16M4 18h10', '#fee2e2', '#b91c1c'],
+                        ['Pesanan', 'Pantau alur pesanan dan verifikasi bayar.', 'owner.orders.index', 'M8 7V5a4 4 0 118 0v2M5 7h14l1 13H4L5 7z', '#e0f2fe', '#0369a1'],
+                        ['Laporan', 'Rekap harian, bulanan, dan menu terlaris.', 'owner.reports.index', 'M5 19V9m7 10V4m7 15v-6', '#d1fae5', '#047857'],
+                        ['Pengguna', 'Kelola akun pelanggan, karyawan, owner.', 'owner.users.index', 'M16 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M9.5 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7z', '#fdf0d5', '#c97e00'],
+                    ];
+                @endphp
+
+                @foreach($pintasan as [$judul, $ket, $rute, $ikon, $tileBg, $tileInk])
+                    <a href="{{ route($rute) }}" class="group rounded-md border-[1.5px] border-paper-line bg-paper p-4 transition hover:-translate-y-0.5 hover:border-brand-700 hover:bg-white hover:shadow-[3px_3px_0_0_rgba(27,19,16,0.08)]">
+                        <div class="flex items-start justify-between">
+                            <span class="icon-tile" style="--tile-bg: {{ $tileBg }}; --tile-ink: {{ $tileInk }};">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="{{ $ikon }}"/>
+                                </svg>
+                            </span>
+                            <span class="text-sm text-ink-faint transition group-hover:translate-x-0.5 group-hover:text-brand-800">→</span>
+                        </div>
+                        <h4 class="mt-3 font-display text-sm font-extrabold text-ink group-hover:text-brand-800">{{ $judul }}</h4>
+                        <p class="mt-0.5 text-[11px] leading-relaxed text-ink-soft">{{ $ket }}</p>
+                    </a>
+                @endforeach
             </div>
         </div>
     </div>

@@ -1,12 +1,31 @@
 /* ============================================================
-   MADANG-O theme layer
-   Palet mengikuti desain acuan tim: merah (red), amber, abu-abu
-   (gray), dan putih. Tidak ada pola garis, cream, atau animasi 3D.
+   MADANG-O — "Nota Warung" design layer
+   Arah visual: tinta sambal di atas kertas nota warung.
+   Merah sambal tetap jadi identitas; amber jadi stabilo.
    ============================================================ */
 
 :root {
     --madang-brand: #b91c1c;
-    --madang-ember: #f59e0b;
+    --madang-brand-deep: #7f1d1d;
+    --madang-ink: #1b1310;
+    --madang-ink-soft: #4b3f39;
+    --madang-ember: #f2a007;
+    --madang-ember-soft: #fdf0d5;
+    --madang-paper: #fbf7f1;
+    --madang-paper-deep: #f2eadf;
+    --madang-line: #e4d8c8;
+    --madang-emerald: #047857;
+    --madang-sky: #0369a1;
+}
+
+/* Kertas warung: butiran halus + dua washes warna di pojok. */
+body {
+    background-color: var(--madang-paper);
+    background-image:
+        radial-gradient(rgba(75, 63, 57, 0.05) 1px, transparent 1px),
+        radial-gradient(ellipse at 12% -5%, rgba(242, 160, 7, 0.12), transparent 55%),
+        radial-gradient(ellipse at 92% 4%, rgba(185, 28, 28, 0.07), transparent 50%);
+    background-size: 18px 18px, 100% 100%, 100% 100%;
 }
 
 ::selection {
@@ -14,31 +33,397 @@
     color: #fff;
 }
 
-/* Kartu nomor ala seksi "#1..#6" */
+/* Fokus keyboard yang jelas di semua permukaan. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--madang-brand);
+    outline-offset: 2px;
+}
+
+.madang-nav :where(a, button):focus-visible {
+    outline-color: var(--madang-ember);
+}
+
+/* Angka besar & judul: Bricolage terasa seperti papan menu warung. */
+.font-display {
+    font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    font-optical-sizing: auto;
+}
+
+/* ============================================================
+   NOTA — kartu kertas dengan garis putus-putus & bayangan keras
+   ============================================================ */
+
+.nota {
+    position: relative;
+    background-color: var(--madang-paper);
+    border: 1.5px solid var(--madang-line);
+    box-shadow: 5px 5px 0 0 rgba(27, 19, 16, 0.07);
+}
+
+/* Tepi bawah bergerigi seperti kertas nota yang disobek. */
+.nota-tear::after {
+    content: "";
+    position: absolute;
+    left: -1.5px;
+    right: -1.5px;
+    bottom: -9px;
+    height: 9px;
+    background:
+        radial-gradient(circle at 5px 0, transparent 5px, var(--madang-paper) 5.5px) 0 0 / 10px 10px repeat-x;
+    border-bottom: 1.5px solid var(--madang-line);
+    pointer-events: none;
+}
+
+/* Garis pemisah item ala struk. */
+.rule-dotted {
+    border-top: 1.5px dashed var(--madang-line);
+}
+
+/* ============================================================
+   STEMPEL STATUS — tanda tinta miring khas kasir
+   ============================================================ */
+
+.stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.15rem 0.5rem;
+    border: 1.5px solid currentColor;
+    border-radius: 3px;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transform: rotate(-2deg);
+    opacity: 0.92;
+}
+
+/* Stempel versi lebih besar untuk tabel yang lebih lapang. */
+.stamp.stamp-lg {
+    gap: 0.4rem;
+    padding: 0.28rem 0.7rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.07em;
+}
+
+/* ============================================================
+   PANEL & FIELD
+   ============================================================ */
+
+.panel {
+    background: #fff;
+    border: 1.5px solid var(--madang-line);
+    border-radius: 6px;
+    box-shadow: 4px 4px 0 0 rgba(27, 19, 16, 0.05);
+}
+
+/* Aksen kiri seperti coretan stabilo di tepi nota. */
+.panel-accent,
+.nota-accent {
+    border-left: 4px solid var(--accent, var(--madang-ember));
+}
+
+.panel-alert {
+    border-color: #fecaca;
+}
+
+/* Petak ikon untuk kartu ringkasan & navigasi. */
+.icon-tile {
+    display: grid;
+    place-items: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    flex-shrink: 0;
+    border-radius: 5px;
+    border: 1.5px solid rgba(27, 19, 16, 0.08);
+    background: var(--tile-bg, var(--madang-paper-deep));
+    color: var(--tile-ink, var(--madang-brand-deep));
+}
+
+/* Sorotan stabilo amber di belakang potongan teks. */
+.marker {
+    background-image: linear-gradient(transparent 58%, rgba(242, 160, 7, 0.55) 58%);
+    padding-inline: 0.08em;
+}
+
+/* Label harga miring seperti label kertas di papan menu. */
+.price-tag {
+    display: inline-block;
+    padding: 0.15rem 0.45rem;
+    border: 1.5px solid #c97e00;
+    border-radius: 3px;
+    background: var(--madang-ember);
+    color: #3f2a00;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transform: rotate(-2deg);
+    box-shadow: 2px 2px 0 0 rgba(27, 19, 16, 0.18);
+}
+
+/* Papan menu gelap: kontras untuk satu blok andalan. */
+.menu-board {
+    position: relative;
+    overflow: hidden;
+    border: 1.5px solid #450a0a;
+    border-radius: 8px;
+    background-color: #2a0707;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-size: 14px 14px;
+    color: #fdf0d5;
+    box-shadow: 6px 6px 0 0 rgba(27, 19, 16, 0.12);
+}
+
+/* Cacahan diagonal untuk bidang merah. */
+.sambal-hatch {
+    background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 9px);
+}
+
+/* Batang grafik mini di laporan. */
+.bar-track {
+    height: 6px;
+    min-width: 3rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--madang-paper-deep);
+}
+
+.bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--madang-brand), var(--madang-ember));
+}
+
+/* Kepala tabel diberi wash sambal tipis. */
+.panel table thead {
+    background-image: linear-gradient(90deg, rgba(185, 28, 28, 0.07), rgba(242, 160, 7, 0.06) 55%, transparent);
+}
+
+.panel table thead th {
+    white-space: nowrap;
+}
+
+.field {
+    width: 100%;
+    padding: 0.5rem 0.65rem;
+    border: 1.5px solid #d7c6b2;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--madang-ink);
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+.field:focus {
+    outline: none;
+    border-color: var(--madang-brand);
+    box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+}
+
+.field::placeholder {
+    color: #a99b90;
+}
+
+/* Field versi lebih besar untuk area kerja yang lega. */
+.field.field-lg {
+    padding: 0.65rem 0.85rem;
+    border-radius: 7px;
+    font-size: 0.875rem;
+}
+
+/* Field dengan ikon di sisi kiri. */
+.field.field-icon {
+    padding-left: 2.5rem;
+}
+
+/* Panah select digambar ulang agar tetap terbaca di atas kertas putih. */
+select.field {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%234B3F39' stroke-width='2.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 0.7rem;
+    padding-right: 1.6rem;
+}
+
+select.field.field-sm {
+    background-position: right 0.3rem center;
+    background-size: 0.6rem;
+    padding-right: 1.2rem;
+}
+
+/* Select ringkas di dalam tabel operasional. */
+.field.field-sm {
+    width: auto;
+    padding: 0.25rem 0.4rem;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+}
+
+.field.field-num {
+    width: 4.5rem;
+    padding: 0.3rem 0.4rem;
+    text-align: center;
+}
+
+.link-ink {
+    color: var(--madang-brand);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.link-ink:hover {
+    color: var(--madang-brand-deep);
+}
+
+/* ============================================================
+   TOMBOL
+   ============================================================ */
+
+.btn-ink,
+.btn-ember,
+.btn-ghost,
+.btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 6px;
+    font-weight: 700;
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        background-color 0.15s ease;
+}
+
+.btn-ink {
+    background: var(--madang-brand);
+    color: #fff;
+    border: 1.5px solid var(--madang-brand-deep);
+    box-shadow: 3px 3px 0 0 rgba(27, 19, 16, 0.18);
+}
+
+.btn-ink:hover {
+    background: var(--madang-brand-deep);
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 0 rgba(27, 19, 16, 0.2);
+}
+
+.btn-ink:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 0 rgba(27, 19, 16, 0.2);
+}
+
+.btn-ember {
+    background: var(--madang-ember);
+    color: #3f2a00;
+    border: 1.5px solid var(--madang-ember-deep);
+    box-shadow: 3px 3px 0 0 rgba(27, 19, 16, 0.18);
+}
+
+.btn-ember:hover {
+    background: #ffb421;
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 0 rgba(27, 19, 16, 0.2);
+}
+
+.btn-ghost {
+    background: #fff;
+    color: var(--madang-ink);
+    border: 1.5px solid var(--madang-line);
+}
+
+.btn-ghost:hover {
+    background: var(--madang-paper);
+}
+
+.btn-danger {
+    background: #b91c1c;
+    color: #fff;
+    border: 1.5px solid #7f1d1d;
+    box-shadow: 3px 3px 0 0 rgba(27, 19, 16, 0.18);
+}
+
+.btn-danger:hover {
+    background: #991b1b;
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 0 rgba(27, 19, 16, 0.2);
+}
+
+/* ============================================================
+   CHIP KATEGORI
+   ============================================================ */
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.7rem;
+    border: 1.5px solid var(--madang-line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--madang-ink-soft);
+    font-size: 0.7rem;
+    font-weight: 600;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.chip:hover {
+    border-color: var(--madang-brand);
+    color: var(--madang-brand);
+}
+
+.chip[data-active="true"] {
+    background: var(--madang-brand);
+    border-color: var(--madang-brand);
+    color: #fff;
+}
+
+/* Varian chip untuk halaman yang butuh sentuhan lebih besar. */
+.chip.chip-lg {
+    gap: 0.5rem;
+    padding: 0.55rem 0.95rem;
+    font-size: 0.8rem;
+}
+
+/* ============================================================
+   GARIS & TEKS
+   ============================================================ */
+
 .madang-index {
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     letter-spacing: 0.2em;
 }
 
-/* Garis tepi tiket/nota */
 .madang-ticket {
-    --notch: #f9fafb;
+    --notch: var(--madang-paper);
     background-image:
         radial-gradient(circle at 0 50%, var(--notch) 9px, transparent 10px),
         radial-gradient(circle at 100% 50%, var(--notch) 9px, transparent 10px);
 }
 
-/* Fokus input selaras tema */
 .madang-focus:focus {
     border-color: var(--madang-brand) !important;
     --tw-ring-color: var(--madang-brand) !important;
+}
+
+/* Garis tipis di atas judul kecil. */
+.hairline-top {
+    border-top: 1.5px solid var(--madang-ink);
 }
 
 /* ============================================================
    ANIMASI
    ============================================================ */
 
-/* Hal yang perlu dihormati pengguna */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -54,9 +439,7 @@ html {
     scroll-behavior: smooth;
 }
 
-/* --- Reveal saat scroll (dikendalikan IntersectionObserver) ---
-   PENTING: state "tersembunyi" hanya berlaku kalau JS aktif (html.js-reveal).
-   Tanpa JS, konten tetap terlihat — tidak pernah hilang permanen. */
+/* --- Reveal saat scroll --- */
 .js-reveal .reveal {
     opacity: 0;
     transform: translateY(22px);
@@ -70,7 +453,6 @@ html {
     transform: none;
 }
 
-/* Muncul bertahap (stagger) */
 .js-reveal .reveal-stagger > * {
     opacity: 0;
     transform: translateY(18px);
@@ -94,7 +476,7 @@ html {
 .js-reveal .reveal-stagger.is-visible > *:nth-child(8) { transition-delay: 0.44s; }
 .js-reveal .reveal-stagger.is-visible > *:nth-child(9) { transition-delay: 0.5s; }
 
-/* --- Hero: masuk dengan fade-turun --- */
+/* --- Hero --- */
 @keyframes hero-rise {
     from {
         opacity: 0;
@@ -106,9 +488,6 @@ html {
     }
 }
 
-/* Hanya empat anak pertama yang ikut animasi. Tanpa batas ini, elemen
- * apa pun yang ditambahkan ke dalam hero (mis. panel keranjang) ikut
- * dianimasikan dan ikut ter-geser transform-nya. */
 .hero-animate > *:nth-child(-n + 4) {
     animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -118,7 +497,7 @@ html {
 .hero-animate > *:nth-child(3) { animation-delay: 0.25s; }
 .hero-animate > *:nth-child(4) { animation-delay: 0.35s; }
 
-/* --- Hover halus pada kartu & tombol --- */
+/* --- Hover halus --- */
 .hover-lift {
     transition:
         transform 0.2s ease,
@@ -130,13 +509,10 @@ html {
     box-shadow: 0 12px 28px -14px rgba(17, 24, 39, 0.35);
 }
 
-/* --- Hover tabel: baris terangkat dan miring mengikuti arah kursor ---
- *
- * Transform sengaja dipasang pada <td>, bukan pada <tr>. Chrome dan Safari
- * tidak merender transform pada elemen <tr>, jadi kalau dipasang di sana
- * animasi diam-diam tidak berjalan di browser yang paling sering dipakai.
- * sudut miring dikirim dari JavaScript lewat variabel --tilt.
- */
+/* ============================================================
+   TABEL
+   ============================================================ */
+
 .madang-table tbody tr > td {
     transition:
         background-color 0.18s ease,
@@ -145,28 +521,117 @@ html {
 }
 
 .madang-table tbody tr:hover > td {
-    background-color: #fef2f2;
-    box-shadow: 0 10px 22px -12px rgba(17, 24, 39, 0.45);
+    background-color: #fdf2ee;
+    box-shadow: 0 10px 22px -12px rgba(27, 19, 16, 0.35);
     transform: translateY(-3px) rotateX(var(--tilt, 0deg));
     z-index: 1;
     position: relative;
 }
 
-/* Garis amber di sisi kiri baris yang sedang disorot. */
 .madang-table tbody tr:hover > td:first-child {
     box-shadow:
         inset 4px 0 0 var(--madang-ember),
-        0 10px 22px -12px rgba(17, 24, 39, 0.45);
+        0 10px 22px -12px rgba(27, 19, 16, 0.35);
 }
 
-/* Sisi kanan dibuatkan bayangan sendiri supaya garis kanan tetap rata. */
 .madang-table tbody tr:hover > td:last-child {
-    box-shadow: 0 10px 22px -12px rgba(17, 24, 39, 0.45);
+    box-shadow: 0 10px 22px -12px rgba(27, 19, 16, 0.35);
 }
 
-/* Hormati sistem pengguna yang membatasi animasi. */
+/* --- Tabel pesanan & menu: baris berwarna kertas, bukan putih polos --- */
+.table-tinted thead {
+    background-color: #f3e2c9;
+}
+
+.table-tinted tbody > tr > td {
+    background-color: #fdf2e1;
+}
+
+.table-tinted tbody > tr:nth-child(even) > td {
+    background-color: #f7e4ca;
+}
+
+.table-tinted tbody > tr:hover > td {
+    background-color: #fadfc4;
+}
+
+/* Foto menu ikut membesar sedikit saat baris disorot. */
+.table-tinted tbody img {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.table-tinted tbody > tr:hover img {
+    transform: scale(1.07);
+}
+
+/* Baris masuk berurutan dengan halus. */
+@keyframes madang-row-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.table-tinted tbody > tr {
+    animation: madang-row-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.table-tinted tbody > tr:nth-child(1) { animation-delay: 0.02s; }
+.table-tinted tbody > tr:nth-child(2) { animation-delay: 0.045s; }
+.table-tinted tbody > tr:nth-child(3) { animation-delay: 0.07s; }
+.table-tinted tbody > tr:nth-child(4) { animation-delay: 0.095s; }
+.table-tinted tbody > tr:nth-child(5) { animation-delay: 0.12s; }
+.table-tinted tbody > tr:nth-child(6) { animation-delay: 0.145s; }
+.table-tinted tbody > tr:nth-child(7) { animation-delay: 0.17s; }
+.table-tinted tbody > tr:nth-child(n + 8) { animation-delay: 0.195s; }
+
+/* --- Tabel pesanan: merah sesuai tema --- */
+.panel .table-red thead {
+    background-color: var(--madang-brand-deep);
+    background-image: linear-gradient(90deg, var(--madang-brand-deep), var(--madang-brand));
+}
+
+.table-red thead th {
+    color: #ffe9d6;
+}
+
+.table-red tbody > tr > td {
+    background-color: #f7d9cb;
+}
+
+.table-red tbody > tr:nth-child(even) > td {
+    background-color: #f1c3b0;
+}
+
+.table-red tbody > tr:hover > td {
+    background-color: #e8a184;
+    box-shadow: 0 14px 28px -12px rgba(127, 29, 29, 0.5);
+}
+
+.table-red tbody > tr:hover > td:first-child {
+    box-shadow:
+        inset 4px 0 0 var(--madang-ember),
+        0 14px 28px -12px rgba(127, 29, 29, 0.5);
+}
+
+.table-red tbody > tr:hover > td:last-child {
+    box-shadow: 0 14px 28px -12px rgba(127, 29, 29, 0.5);
+}
+
 @media (prefers-reduced-motion: reduce) {
     .madang-table tbody tr:hover > td {
+        transform: none;
+    }
+
+    .table-tinted tbody > tr {
+        animation: none;
+    }
+
+    .table-tinted tbody > tr:hover img {
         transform: none;
     }
 }

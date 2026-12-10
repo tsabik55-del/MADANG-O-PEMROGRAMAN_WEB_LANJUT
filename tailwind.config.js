@@ -12,13 +12,16 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
-                // Mono ala Hermes (AeonikFono) untuk label, angka & blok terminal
+                // Body: Plus Jakarta Sans — dirancang di Jakarta, cocok untuk
+                // warung Indonesia. Bukan default Figtree/Tailwind.
+                sans: ['"Plus Jakarta Sans"', ...defaultTheme.fontFamily.sans],
+                // Display: Bricolage Grotesque untuk heading & angka besar.
+                display: ['"Bricolage Grotesque"', ...defaultTheme.fontFamily.sans],
+                // Data: angka pesanan, harga, label nota.
                 term: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
             },
             colors: {
-                // Merah sambal — disamakan dengan skala red bawaan Tailwind
-                // agar seragam dengan desain acuan tim.
+                // Merah sambal — tetap menjadi identitas utama.
                 brand: {
                     50: '#FEF2F2',
                     100: '#FEE2E2',
@@ -32,6 +35,22 @@ export default {
                     900: '#7F1D1D',
                     950: '#450A0A',
                     DEFAULT: '#B91C1C',
+                },
+                // Tinta & kertas: dasar arah "nota warung".
+                ink: {
+                    DEFAULT: '#1B1310',
+                    soft: '#4B3F39',
+                    faint: '#8A7A70',
+                },
+                paper: {
+                    DEFAULT: '#FBF7F1',
+                    deep: '#F2EADF',
+                    line: '#E4D8C8',
+                },
+                ember: {
+                    DEFAULT: '#F2A007',
+                    deep: '#C97E00',
+                    soft: '#FDF0D5',
                 },
             },
         },

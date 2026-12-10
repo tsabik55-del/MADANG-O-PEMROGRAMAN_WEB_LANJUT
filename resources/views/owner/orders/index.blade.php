@@ -1,273 +1,142 @@
-
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 class="text-xl font-semibold text-gray-800">
-                Semua Pesanan
-            </h2>
-
-            <a href="{{ route('owner.orders.create') }}"
-               class="rounded-lg bg-brand-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-brand-800">
-                + Pesanan Manual
-            </a>
+        <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+                <p class="font-term text-[9px] uppercase tracking-[0.22em] text-ink-faint">Operasional</p>
+                <h2 class="mt-0.5 font-display text-2xl font-extrabold tracking-tight text-ink">Semua pesanan</h2>
+                <p class="mt-0.5 text-xs text-ink-soft">Pantau alur, pembayaran, dan sumber pesanan.</p>
+            </div>
+            <a href="{{ route('owner.orders.create') }}" class="btn-ink px-4 py-2 text-xs">Pesanan manual</a>
         </div>
     </x-slot>
 
-    <div class="py-8">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        @if(session('success'))
+            <div class="mb-4 rounded-md border-[1.5px] border-emerald-300 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-900">{{ session('success') }}</div>
+        @endif
+        @if(session('error'))
+            <div class="mb-4 rounded-md border-[1.5px] border-red-300 bg-red-50 px-4 py-3 text-xs font-semibold text-red-900">{{ session('error') }}</div>
+        @endif
 
-            @if(session('success'))
-                <div class="mb-4 rounded-lg border border-green-400 bg-green-100 px-4 py-3 text-sm text-green-700">
-                    {{ session('success') }}
-                </div>
-            @endif
-
-            @if(session('error'))
-                <div class="mb-4 rounded-lg border border-red-400 bg-red-100 px-4 py-3 text-sm text-red-700">
-                    {{ session('error') }}
-                </div>
-            @endif
-
-            {{-- FILTER PESANAN --}}
-            <form method="GET"
-                  action="{{ route('owner.orders.index') }}"
-                  class="mb-5 grid grid-cols-1 gap-3 rounded-xl bg-white p-4 shadow md:grid-cols-6">
-
-                <div class="md:col-span-2">
-                    <label class="mb-1 block text-xs font-bold text-gray-600">
-                        Cari Pesanan
-                    </label>
-
-                    <input type="text"
-                           name="q"
-                           value="{{ request('q') }}"
-                           placeholder="No. pesanan, nama, telepon"
-                           class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500">
-                </div>
-
-                <div>
-                    <label class="mb-1 block text-xs font-bold text-gray-600">
-                        Status Alur
-                    </label>
-
-                    <select name="status"
-                            class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
-                        <option value="">Semua</option>
-
-                        @foreach([
-                            'menunggu_pembayaran' => 'Menunggu Pembayaran',
-                            'diproses' => 'Diproses',
-                            'siap' => 'Siap',
-                            'dikirim' => 'Dikirim',
-                            'selesai' => 'Selesai',
-                            'dibatalkan' => 'Dibatalkan'
-                        ] as $value => $label)
-                            <option value="{{ $value }}"
-                                {{ request('status') === $value ? 'selected' : '' }}>
-                                {{ $label }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <div>
-                    <label class="mb-1 block text-xs font-bold text-gray-600">
-                        Pembayaran
-                    </label>
-
-                    <select name="payment_status"
-                            class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
-                        <option value="">Semua</option>
-
-                        @foreach([
-                            'belum_lunas' => 'Belum Lunas',
-                            'menunggu_verifikasi' => 'Menunggu Verifikasi',
-                            'lunas' => 'Lunas'
-                        ] as $value => $label)
-                            <option value="{{ $value }}"
-                                {{ request('payment_status') === $value ? 'selected' : '' }}>
-                                {{ $label }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <div>
-                    <label class="mb-1 block text-xs font-bold text-gray-600">
-                        Sumber
-                    </label>
-
-                    <select name="source"
-                            class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
-                        <option value="">Semua</option>
-
-                        <option value="online" {{ request('source') === 'online' ? 'selected' : '' }}>
-                            Online
-                        </option>
-
-                        <option value="manual" {{ request('source') === 'manual' ? 'selected' : '' }}>
-                            Manual
-                        </option>
-                    </select>
-                </div>
-
-                <div>
-                    <label class="mb-1 block text-xs font-bold text-gray-600">
-                        Tanggal Ambil
-                    </label>
-
-                    <div class="flex gap-2">
-                        <input type="date"
-                               name="date"
-                               value="{{ request('date') }}"
-                               class="min-w-0 w-full rounded-lg border border-gray-300 px-2 py-2 text-sm">
-
-                        <button type="submit"
-                                class="rounded-lg bg-brand-700 px-3 py-2 text-sm font-bold text-white transition hover:bg-brand-800">
-                            Filter
-                        </button>
-                    </div>
-                </div>
-            </form>
-
-            {{-- TABEL PESANAN --}}
-            <div class="overflow-hidden rounded-xl bg-white shadow">
-                <div class="overflow-x-auto">
-                    <table class="madang-table min-w-full divide-y divide-gray-200">
-
-                        <thead class="bg-gray-50">
-                            <tr>
-                                <th class="px-6 py-3 text-left text-xs font-bold uppercase text-gray-500">
-                                    No. Pesanan
-                                </th>
-
-                                <th class="px-6 py-3 text-left text-xs font-bold uppercase text-gray-500">
-                                    Pelanggan
-                                </th>
-
-                                <th class="px-6 py-3 text-left text-xs font-bold uppercase text-gray-500">
-                                    Total
-                                </th>
-
-                                <th class="px-6 py-3 text-left text-xs font-bold uppercase text-gray-500">
-                                    Pembayaran
-                                </th>
-
-                                <th class="px-6 py-3 text-left text-xs font-bold uppercase text-gray-500">
-                                    Ambil
-                                </th>
-
-                                <th class="px-6 py-3 text-left text-xs font-bold uppercase text-gray-500">
-                                    Alur
-                                </th>
-
-                                <th class="px-6 py-3 text-left text-xs font-bold uppercase text-gray-500">
-                                    Sumber
-                                </th>
-
-                                <th class="px-6 py-3 text-left text-xs font-bold uppercase text-gray-500">
-                                    Aksi
-                                </th>
-                            </tr>
-                        </thead>
-
-                        <tbody class="divide-y divide-gray-100 bg-white">
-                            @forelse($orders as $order)
-                                <tr>
-                                    <td class="whitespace-nowrap px-6 py-4 text-sm font-bold text-gray-900">
-                                        {{ $order->order_number }}
-                                    </td>
-
-                                    <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-600">
-                                        {{ $order->customer_name }}
-                                    </td>
-
-                                    <td class="whitespace-nowrap px-6 py-4 text-sm font-bold text-brand-800">
-                                        Rp{{ number_format($order->total_price, 0, ',', '.') }}
-                                    </td>
-
-                                    {{-- STATUS PEMBAYARAN --}}
-                                    <td class="whitespace-nowrap px-6 py-4">
-                                        <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-bold
-                                            @if($order->payment_status === 'lunas')
-                                                bg-green-100 text-green-800
-                                            @elseif($order->payment_status === 'menunggu_verifikasi')
-                                                bg-blue-100 text-blue-800
-                                            @else
-                                                bg-yellow-100 text-yellow-800
-                                            @endif">
-                                            {{ ucfirst(str_replace('_', ' ', $order->payment_status)) }}
-                                        </span>
-                                    </td>
-
-                                    {{-- STATUS PENGAMBILAN --}}
-                                    <td class="whitespace-nowrap px-6 py-4">
-                                        <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-bold
-                                            @if($order->pickup_status === 'sudah_diambil')
-                                                bg-green-100 text-green-800
-                                            @else
-                                                bg-blue-100 text-blue-800
-                                            @endif">
-                                            {{ ucfirst(str_replace('_', ' ', $order->pickup_status)) }}
-                                        </span>
-                                    </td>
-
-                                    {{-- STATUS ALUR --}}
-                                    <td class="whitespace-nowrap px-6 py-4">
-                                        <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-bold
-                                            @if($order->status === 'selesai')
-                                                bg-green-100 text-green-800
-                                            @elseif($order->status === 'dibatalkan')
-                                                bg-red-100 text-red-800
-                                            @else
-                                                bg-indigo-100 text-indigo-800
-                                            @endif">
-                                            {{ ucfirst(str_replace('_', ' ', $order->status)) }}
-                                        </span>
-                                    </td>
-
-                                    {{-- SUMBER PESANAN --}}
-                                    <td class="whitespace-nowrap px-6 py-4">
-                                        <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-bold
-                                            @if($order->source === 'online')
-                                                bg-purple-100 text-purple-800
-                                            @else
-                                                bg-gray-100 text-gray-800
-                                            @endif">
-                                            {{ ucfirst($order->source ?? 'Tidak diketahui') }}
-                                        </span>
-                                    </td>
-
-                                    {{-- AKSI --}}
-                                    <td class="whitespace-nowrap px-6 py-4 text-sm font-bold">
-                                        <a href="{{ route('owner.orders.show', $order) }}"
-                                           class="mr-3 text-blue-600 hover:underline">
-                                            Detail
-                                        </a>
-
-                                        <a href="{{ route('owner.orders.edit', $order) }}"
-                                           class="text-green-600 hover:underline">
-                                            Edit
-                                        </a>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="8" class="px-6 py-12 text-center text-sm text-gray-500">
-                                        Belum ada pesanan yang cocok.
-                                    </td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-
-                    </table>
-                </div>
-
-                <div class="border-t border-gray-200 px-6 py-4">
-                    {{ $orders->links() }}
-                </div>
+        {{-- Filter --}}
+        <form method="GET" action="{{ route('owner.orders.index') }}" class="panel mb-5 grid grid-cols-1 gap-3 p-4 md:grid-cols-6">
+            <div class="md:col-span-2">
+                <label class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-ink-faint">Cari pesanan</label>
+                <input type="text" name="q" value="{{ request('q') }}" placeholder="No. pesanan, nama, telepon" class="field">
             </div>
 
+            <div>
+                <label class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-ink-faint">Status alur</label>
+                <select name="status" class="field">
+                    <option value="">Semua</option>
+                    @foreach(['menunggu_pembayaran' => 'Menunggu pembayaran', 'diproses' => 'Diproses', 'siap' => 'Siap', 'dikirim' => 'Dikirim', 'selesai' => 'Selesai', 'dibatalkan' => 'Dibatalkan'] as $value => $label)
+                        <option value="{{ $value }}" {{ request('status') === $value ? 'selected' : '' }}>{{ $label }}</option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div>
+                <label class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-ink-faint">Pembayaran</label>
+                <select name="payment_status" class="field">
+                    <option value="">Semua</option>
+                    @foreach(['belum_lunas' => 'Belum lunas', 'menunggu_verifikasi' => 'Menunggu verifikasi', 'lunas' => 'Lunas'] as $value => $label)
+                        <option value="{{ $value }}" {{ request('payment_status') === $value ? 'selected' : '' }}>{{ $label }}</option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div>
+                <label class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-ink-faint">Sumber</label>
+                <select name="source" class="field">
+                    <option value="">Semua</option>
+                    <option value="online" {{ request('source') === 'online' ? 'selected' : '' }}>Online</option>
+                    <option value="manual" {{ request('source') === 'manual' ? 'selected' : '' }}>Manual</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-ink-faint">Tanggal ambil</label>
+                <div class="flex gap-2">
+                    <input type="date" name="date" value="{{ request('date') }}" class="field min-w-0">
+                    <button type="submit" class="btn-ink shrink-0 px-3 py-2 text-xs">Filter</button>
+                </div>
+            </div>
+        </form>
+
+        {{-- Tabel --}}
+        <div class="panel overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="madang-table table-tinted table-red min-w-full divide-y divide-paper-line">
+                    <thead class="bg-paper-deep">
+                        <tr>
+                            <th class="px-5 py-3 text-left font-term text-[9px] uppercase tracking-[0.15em] text-ink-faint">No. pesanan</th>
+                            <th class="px-5 py-3 text-left font-term text-[9px] uppercase tracking-[0.15em] text-ink-faint">Pelanggan</th>
+                            <th class="px-5 py-3 text-left font-term text-[9px] uppercase tracking-[0.15em] text-ink-faint">Total</th>
+                            <th class="px-5 py-3 text-left font-term text-[9px] uppercase tracking-[0.15em] text-ink-faint">Bayar</th>
+                            <th class="px-5 py-3 text-left font-term text-[9px] uppercase tracking-[0.15em] text-ink-faint">Ambil</th>
+                            <th class="px-5 py-3 text-left font-term text-[9px] uppercase tracking-[0.15em] text-ink-faint">Alur</th>
+                            <th class="px-5 py-3 text-left font-term text-[9px] uppercase tracking-[0.15em] text-ink-faint">Sumber</th>
+                            <th class="px-5 py-3 text-left font-term text-[9px] uppercase tracking-[0.15em] text-ink-faint">Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="divide-y divide-paper-line">
+                        @forelse($orders as $order)
+                            <tr>
+                                <td class="whitespace-nowrap px-5 py-3 font-term text-xs font-bold text-ink">{{ $order->order_number }}</td>
+                                <td class="whitespace-nowrap px-5 py-3 text-xs text-ink-soft">{{ $order->customer_name }}</td>
+                                <td class="whitespace-nowrap px-5 py-3 font-term text-xs font-bold text-brand-800">Rp{{ number_format($order->total_price, 0, ',', '.') }}</td>
+
+                                <td class="whitespace-nowrap px-5 py-3">
+                                    <span class="stamp
+                                        @if($order->payment_status === 'lunas') text-emerald-700
+                                        @elseif($order->payment_status === 'menunggu_verifikasi') text-amber-700
+                                        @else text-brand-700 @endif">
+                                        {{ ucfirst(str_replace('_', ' ', $order->payment_status)) }}
+                                    </span>
+                                </td>
+
+                                <td class="whitespace-nowrap px-5 py-3">
+                                    <span class="stamp {{ $order->pickup_status === 'sudah_diambil' ? 'text-emerald-700' : 'text-sky-700' }}">
+                                        {{ ucfirst(str_replace('_', ' ', $order->pickup_status)) }}
+                                    </span>
+                                </td>
+
+                                <td class="whitespace-nowrap px-5 py-3">
+                                    <span class="stamp
+                                        @if($order->status === 'selesai') text-emerald-700
+                                        @elseif($order->status === 'dibatalkan') text-brand-700
+                                        @else text-indigo-700 @endif">
+                                        {{ ucfirst(str_replace('_', ' ', $order->status)) }}
+                                    </span>
+                                </td>
+
+                                <td class="whitespace-nowrap px-5 py-3">
+                                    <span class="stamp {{ $order->source === 'online' ? 'text-brand-700' : 'text-ink-soft' }}">
+                                        {{ ucfirst($order->source ?? 'Tidak diketahui') }}
+                                    </span>
+                                </td>
+
+                                <td class="whitespace-nowrap px-5 py-3 text-xs">
+                                    <a href="{{ route('owner.orders.show', $order) }}" class="link-ink mr-3">Detail</a>
+                                    <a href="{{ route('owner.orders.edit', $order) }}" class="font-bold text-ink-soft hover:text-brand-800 hover:underline">Edit</a>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="8" class="px-5 py-12 text-center">
+                                    <p class="font-display text-sm font-extrabold text-ink-soft">Belum ada pesanan yang cocok.</p>
+                                    <p class="mt-1 text-[11px] text-ink-faint">Coba ubah filter atau kata kunci.</p>
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="border-t-[1.5px] border-paper-line px-5 py-3">
+                {{ $orders->links() }}
+            </div>
         </div>
     </div>
 </x-app-layout>

@@ -1,52 +1,61 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800">Tambah Menu Baru</h2>
+        <div>
+            <p class="font-term text-[9px] uppercase tracking-[0.22em] text-ink-faint">Katalog</p>
+            <h2 class="mt-0.5 font-display text-2xl font-extrabold tracking-tight text-ink">Tambah menu</h2>
+            <p class="mt-0.5 text-xs text-ink-soft">Lengkapi data menu baru untuk ditampilkan ke pelanggan.</p>
+        </div>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white shadow rounded-lg p-6">
-                @if($errors->any())
-                    <div class="mb-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">{{ $errors->first() }}</div>
-                @endif
-                <form action="{{ route('owner.menus.store') }}" method="POST" enctype="multipart/form-data">
-                    @csrf
-                    <div class="mb-4">
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Kategori</label>
-                        <select name="category_id" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
-                            @foreach($categories as $category)
-                                <option value="{{ $category->id }}">{{ $category->name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div class="mb-4">
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Nama Menu</label>
-                        <input type="text" name="name" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
-                    </div>
-                    <div class="mb-4">
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
-                        <textarea name="description" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"></textarea>
-                    </div>
-                    <div class="mb-4">
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Foto Menu (opsional)</label>
-                        <input type="file" name="image_file" accept="image/jpeg,image/png,image/webp"
-                               class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-sm focus:outline-none focus:ring-2 focus:ring-green-500">
-                        <p class="mt-1 text-xs text-gray-500">Format JPG, PNG, atau WEBP. Maksimal 2 MB.</p>
-                    </div>
-                    <div class="mb-4">
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Harga</label>
-                        <input type="number" name="price" required min="0" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
-                    </div>
-                    <div class="mb-4 flex items-center">
-                        <input type="checkbox" name="status_ketersediaan" value="1" checked id="status_ketersediaan" class="h-4 w-4 text-brand-700 focus:ring-brand-600 border-gray-300 rounded">
-                        <label for="status_ketersediaan" class="ml-2 text-sm text-gray-700">Tersedia</label>
-                    </div>
-                    <div class="flex gap-3">
-                        <a href="{{ route('owner.menus.index') }}" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">Batal</a>
-                        <button type="submit" class="px-4 py-2 bg-brand-700 text-white rounded-lg hover:bg-brand-800">Simpan</button>
-                    </div>
-                </form>
-            </div>
+    <div class="mx-auto max-w-2xl px-4 py-8 sm:px-6 lg:px-8">
+        <div class="panel p-5 sm:p-6">
+            @if($errors->any())
+                <div class="mb-4 rounded-md border-[1.5px] border-red-300 bg-red-50 px-4 py-3 text-xs font-semibold text-red-900">{{ $errors->first() }}</div>
+            @endif
+
+            <form action="{{ route('owner.menus.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+                @csrf
+
+                <div>
+                    <x-input-label for="category_id" :value="__('Kategori')" />
+                    <select id="category_id" name="category_id" required class="field">
+                        @foreach($categories as $category)
+                            <option value="{{ $category->id }}">{{ $category->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div>
+                    <x-input-label for="name" :value="__('Nama menu')" />
+                    <input id="name" type="text" name="name" required class="field">
+                </div>
+
+                <div>
+                    <x-input-label for="description" :value="__('Deskripsi')" />
+                    <textarea id="description" name="description" rows="3" class="field"></textarea>
+                </div>
+
+                <div>
+                    <x-input-label for="image_file" :value="__('Foto menu (opsional)')" />
+                    <input id="image_file" type="file" name="image_file" accept="image/jpeg,image/png,image/webp" class="field text-xs">
+                    <p class="mt-1 text-[11px] text-ink-faint">Format JPG, PNG, atau WEBP. Maksimal 2 MB.</p>
+                </div>
+
+                <div>
+                    <x-input-label for="price" :value="__('Harga (Rp)')" />
+                    <input id="price" type="number" name="price" required min="0" class="field">
+                </div>
+
+                <label for="status_ketersediaan" class="flex items-center gap-2">
+                    <input id="status_ketersediaan" type="checkbox" name="status_ketersediaan" value="1" checked class="h-4 w-4 rounded border-paper-line text-brand-700 focus:ring-brand-600">
+                    <span class="text-xs font-semibold text-ink-soft">Tersedia untuk dipesan</span>
+                </label>
+
+                <div class="flex justify-end gap-2 border-t-[1.5px] border-dashed border-paper-line pt-4">
+                    <a href="{{ route('owner.menus.index') }}" class="btn-ghost px-4 py-2 text-xs">Batal</a>
+                    <button type="submit" class="btn-ink px-4 py-2 text-xs">Simpan menu</button>
+                </div>
+            </form>
         </div>
     </div>
 </x-app-layout>
